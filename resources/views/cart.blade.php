@@ -1,0 +1,59 @@
+  <?php
+    require_once "inc/header.php";
+
+    $cart = $_SESSION["cart"];
+
+
+    $total_price = 0;
+
+
+    foreach ($cart as $c) {
+        $total_price += (int)$c["price"];
+    }
+
+    print_r($cart)
+
+    ?>
+  <!-- Section-->
+  <section class="py-5">
+      <div class="container px-4 px-lg-5 mt-5">
+          <div class="row">
+              <div class="col-12">
+                  <table class="table table-bordered">
+                      <thead>
+                          <tr>
+                              <th scope="col">#</th>
+                              <th scope="col">Product</th>
+                              <th scope="col">Price</th>
+                              <th scope="col">Delete</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+
+                          <?php foreach ($cart as $c) { ?> <tr>
+                                  <th scope="row"><?= $c["id"] ?></th>
+                                  <td><?= $c["product_name"] ?></td>
+                                  <td><?= $c["price"] ?></td>
+                                  <td>
+                                      <a href="#" class="btn btn-danger">Delete</a>
+                                  </td>
+                              </tr>
+                          <?php } ?>
+
+                          <tr>
+                              <td colspan="2">
+                                  Total Price
+                              </td>
+                              <td colspan="3">
+                                  <h3><?= $total_price ?> $</h3>
+                              </td>
+                              <td>
+                                  <a href="checkout.php" class="btn btn-primary">Checkout</a>
+                              </td>
+                          </tr>
+                  </table>
+              </div>
+          </div>
+      </div>
+  </section>
+  <?php require_once "inc/footer.php" ?>
