@@ -8,11 +8,26 @@
       <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
         <li class="nav-item"><a class="nav-link active" aria-current="page" href="/products">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="product.php">Product</a></li>
-        <li class="nav-item"><a class="nav-link" href="/products/create">Create Product</a></li>
+        @auth
+          <li class="nav-item"><a class="nav-link" href="/products/create">Create Product</a></li>
+        @endauth
         <li class="nav-item"><a class="nav-link" href="{{ route("about page") }}">About</a></li>
         <li class="nav-item"><a class="nav-link" href="contact.php">Contact</a></li>
-        <li class="nav-item"><a class="nav-link" href="./handlers/auth/logout.php">Logout</a></li>
+       
+        @guest
+          <li class="nav-item"><a class="nav-link" href="{{ route("login") }}">Login</a></li>
+        @endguest
+
+        @auth
+          <li class="nav-item">
+            <form method="post" action="/auth/logout">
+              <button class="nav-link">Logout</button>
+            </form>
+          </li>
+        @endauth
       </ul>
+
+
       <form class="d-flex" action="cart.php">
         <button class="btn btn-outline-dark" type="submit">
           <i class="bi-cart-fill me-1"></i>
@@ -23,3 +38,4 @@
     </div>
   </div>
 </nav>
+<marquee>welcome back {{ auth()->user()->name }}</marquee>

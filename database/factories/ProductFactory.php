@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Product;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -22,7 +23,8 @@ class ProductFactory extends Factory
             "price" => fake()->randomFloat(min: 10, max: 100),
             "sale_price" => fake()->optional(0.7)->randomFloat(min: 10, max: 100),
             "description" => fake()->paragraph(),
-            "image_path" => fake()->optional()->imageUrl()
+            "image_path" => fake()->optional()->imageUrl(),
+            "user_id" => User::inRandomOrder()->first()->id,
         ];
     }
 }

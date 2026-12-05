@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CreateProductRequest;
 use App\Models\Product;
-use Illuminate\Http\Request;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class ProductsController extends Controller
 {
@@ -12,12 +14,20 @@ class ProductsController extends Controller
      */
     public function index()
     {
-        $hamada = Product::query()
+        $products = Product::query()
+            ->with("user")
             ->orderByDesc("price")
-            ->get();              
+            ->get();
+
+        // dd($products[0]->user);
+
+        // $products = Auth::user()->products()->orderBy("price")->get();
+        // $products = Auth::user()->products;
+
+        // dd($products);
 
         // return view("home", ["hamada" => $all_products]);
-        return view("home", compact("hamada"));
+        return view("home", compact("products"));
     }
 
     /**
@@ -31,15 +41,14 @@ class ProductsController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CreateProductRequest $request)
     {
-        $data = $request->validate([
-            "product_name" => "string|min:2|max:255|required",
-            "price" => ["numeric", "min:1", "required"],
-            "image_url" => ["nullable", "string", "url"],
-            "description" => ["string", "max:1000", "required"]
-        ]);
-
+        // $data = $request->validate([
+        //     "product_name" => "string|min:2|max:255|required",
+        //     "price" => ["numeric", "min:1", "required"],
+        //     "image_url" => ["nullable", "string", "url"],
+        //     "description" => ["string", "max:1000", "required"]
+        // ]);
 
         // [
         //     "product_name" => "test car",
@@ -47,12 +56,25 @@ class ProductsController extends Controller
         //     "image_url" => null,
         //     "description" => "asdfasdfasdfasdf"
         // ];
-        Product::create([
+
+        $data = $request->validated();
+
+        // dd(Auth::user()->toArray()["id"]);
+
+        Auth::user()->products()->create([
             "name" => $data["product_name"],
             "price" => $data["price"],
             "image_path" => $data["image_url"],
             "description" => $data["description"],
         ]);
+
+        // Product::create([
+        //     "name" => $data["product_name"],
+        //     "price" => $data["price"],
+        //     "image_path" => $data["image_url"],
+        //     "description" => $data["description"],
+        //     "user_id" => Auth::user()->id,
+        // ]);
 
         session()->flash("success", "product created successfully");
 
@@ -85,14 +107,16 @@ class ProductsController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Product $product)
+    public function update(CreateProductRequest $request, Product $product)
     {
-        $data = $request->validate([
-            "product_name" => "string|min:2|max:255|required",
-            "price" => ["numeric", "min:1", "required"],
-            "image_url" => ["nullable", "string", "url"],
-            "description" => ["string", "max:1000", "required"]
-        ]);
+        $data = $request->validated();
+
+        // $data = $request->validate([
+        //     "product_name" => "string|min:2|max:255|required",
+        //     "price" => ["numeric", "min:1", "required"],
+        //     "image_url" => ["nullable", "string", "url"],
+        //     "description" => ["string", "max:1000", "required"]
+        // ]);
 
         $product->update([
             "name" => $data["product_name"],

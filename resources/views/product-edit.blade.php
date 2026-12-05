@@ -4,8 +4,9 @@
 @section("main-content")
   <div class="row">
     <div class="col-lg-8 mx-auto">
-      <form method="POST" action="/products/{{ $product['id'] }}" method="post" class="border rounded p-4 shadow-sm bg-white">
+      <form method="POST" action="/products/{{ $product['id'] }}"  class="border rounded p-4 shadow-sm bg-white">
         @method("PUT")
+
         <div class="mb-3">
           <label for="product_name" class="form-label fw-bold">Product Name</label>
           <input value="{{ old("product_name") ?? $product['name'] }}" type="text" id="product_name" name="product_name"

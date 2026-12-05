@@ -26,13 +26,13 @@ class DatabaseSeeder extends Seeder
 
         Product::factory(10)->create();
 
-        Product::create([
-            "name" => "Iphone 18 pro max",
-            "price" => 1000,
-            "sale_price" => 800,
-            "description" => "a very good phone",
-            "image_path" => "https://2b.com.eg/media/catalog/category/Mobile_Phones.webp"
-        ]);
+        // Product::create([
+        //     "name" => "Iphone 18 pro max",
+        //     "price" => 1000,
+        //     "sale_price" => 800,
+        //     "description" => "a very good phone",
+        //     "image_path" => "https://2b.com.eg/media/catalog/category/Mobile_Phones.webp"
+        // ]);
 
     }
 }
