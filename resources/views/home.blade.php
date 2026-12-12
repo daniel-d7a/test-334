@@ -18,7 +18,8 @@
           <div class="col mb-5">
             <div class="card h-100">
               <!-- Product image-->
-              <img class="card-img-top" src="{{ isset($p['image_path']) ? $p['image_path'] : ""}}" alt="..." />
+              <span>{{asset("storage/" . $p['image_path'])}}</span>
+              <img class="card-img-top" src="{{ $p['image_path']}}" alt="..." />
               <!-- Product details-->
               <div class="card-body p-4">
                 <div class="text-center">
@@ -27,6 +28,13 @@
                   <h5 class="fw-bolder">sold by {{isset($p['user']) ? $p['user']['name'] : "unknown"}}</h5>
                   <!-- Product price-->
                   {{$p['price']}} USD
+                </div>
+                <div>
+                  @forelse($p->categories as $c)
+                    <span>{{ $c->name }}</span>
+                  @empty
+                    <span> no cactegories</span>
+                  @endforelse
                 </div>
               </div>
               <!-- Product actions-->
@@ -37,7 +45,6 @@
                     product</a></div>
                 <div class=" text-center">
                   <form method="post" action="/products/{{$p['id']}}">
-                    <!-- <input type="hidden" name="_method" value="DELETE"> -->
                     @method('DELETE')
                     <button class="btn btn-danger mt-auto">
                       Delete

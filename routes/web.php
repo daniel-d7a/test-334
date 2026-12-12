@@ -24,15 +24,16 @@ Route::prefix("products")->controller(ProductsController::class)->group(function
 
   Route::middleware(["auth", "log"])->group(function () {
     Route::get("/create", "create");
-    Route::get("/{product_id}/edit", "edit");
+    Route::get("/{product}/edit", "edit");
 
     Route::post("/", "store");
-    Route::put("/{product_id}", "update");
-    Route::delete("/{product_id}", "destroy");
+    Route::put("/{product}", "update");
   });
 
-  Route::get("/", "index");
-  Route::get("/{product_id}", "show")->name("single_product");
+  Route::delete("/{product}", "destroy");
+
+  Route::get("/", "index")->middleware("throttle:5, 1");
+  Route::get("/{product}", "show")->name("single_product");
 });
 
 Route::prefix("auth")->controller(AuthController::class)->group(function () {

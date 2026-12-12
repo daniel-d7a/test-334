@@ -38,4 +38,3 @@
     </div>
   </div>
 </nav>
-<marquee>welcome back {{ auth()->user()->name }}</marquee>

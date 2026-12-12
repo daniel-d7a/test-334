@@ -4,7 +4,7 @@
 @section("main-content")
   <div class="row">
     <div class="col-lg-8 mx-auto">
-      <form method="POST" action="/products/{{ $product['id'] }}"  class="border rounded p-4 shadow-sm bg-white">
+      <form method="POST" action="/products/{{ $product['id'] }}" class="border rounded p-4 shadow-sm bg-white">
         @method("PUT")
 
         <div class="mb-3">
@@ -14,6 +14,31 @@
           @error('product_name')
             <div class="text-red-500 text-sm">{{ $message }}</div>
           @enderror
+        </div>
+
+        <div class="mb-3">
+          <label for="categories[]" class="form-label fw-bold">Categories</label>
+          <select multiple id="categories[]" name="categories[]" class="form-select border border-success">
+            @foreach ($categories as $c)
+              <option @selected($product->categories->pluck('id')->contains($c->id)) value="{{ $c->id }}">
+                {{ $c->name }}
+              </option>
+            @endforeach
+          </select>
+          @error('product_name')
+            <div class="text-red-500 text-sm">{{ $message }}</div>
+          @enderror
+        </div>
+
+        <div>
+          @foreach ($categories->pluck('id')->toArray() as $c)
+            <span>{{ $c }}</span>
+          @endforeach
+        </div>
+        <div>
+          @foreach ($product->categories->pluck('id')->toArray() as $c)
+            <span>{{ $c }}</span>
+          @endforeach
         </div>
 
         <div class="row">
@@ -39,8 +64,8 @@
             <label for="description" class="form-label fw-bold">Description</label>
             <textarea required id="description" name="description" rows="5" class="form-control border border-success"
               placeholder="Write a short product description...">
-                      {{ old("description") ?? $product['description']  }}
-                    </textarea>
+                                        {{ old("description") ?? $product['description']  }}
+                                      </textarea>
             @error('description')
               <div class="text-red-500 text-sm">{{ $message }}</div>
             @enderror

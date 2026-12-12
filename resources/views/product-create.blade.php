@@ -4,11 +4,25 @@
 @section("main-content")
   <div class="row">
     <div class="col-lg-8 mx-auto">
-      <form action="/products" method="post" class="border rounded p-4 shadow-sm bg-white">
+      <form action="/products" method="post" class="border rounded p-4 shadow-sm bg-white" enctype="multipart/form-data">
         <div class="mb-3">
           <label for="product_name" class="form-label fw-bold">Product Name</label>
           <input value="{{ old("product_name") }}" type="text" id="product_name" name="product_name"
             class="form-control border border-success" placeholder="Enter product name">
+          @error('product_name')
+            <div class="text-red-500 text-sm">{{ $message }}</div>
+          @enderror
+        </div>
+
+        <div class="mb-3">
+          <label for="categories[]" class="form-label fw-bold">Categories</label>
+          <select multiple id="categories[]" name="categories[]" class="form-select border border-success">
+
+            @foreach ($categories as $c)
+              <option value="{{ $c->id }}">{{ $c->name }}</option>
+            @endforeach
+
+          </select>
           @error('product_name')
             <div class="text-red-500 text-sm">{{ $message }}</div>
           @enderror
@@ -26,7 +40,7 @@
 
           <div class="mb-3">
             <label for="image_url" class="form-label fw-bold">Image URL</label>
-            <input value="{{ old("image_url") }}" type="url" id="image_url" name="image_url"
+            <input value="{{ old("image_url") }}" type="file" id="image_url" name="image_url"
               class="form-control border border-success" placeholder="https://example.com/product.jpg">
             @error('image_url')
               <div class="text-red-500 text-sm">{{ $message }}</div>
@@ -37,8 +51,8 @@
             <label for="description" class="form-label fw-bold">Description</label>
             <textarea required id="description" name="description" rows="5" class="form-control border border-success"
               placeholder="Write a short product description...">
-              {{ old("description") }}
-            </textarea>
+                              {{ old("description") }}
+                            </textarea>
             @error('description')
               <div class="text-red-500 text-sm">{{ $message }}</div>
             @enderror

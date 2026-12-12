@@ -19,7 +19,9 @@ class CreateProductRequest extends FormRequest
         return [
             "product_name" => "string|min:2|max:255|required",
             "price" => ["numeric", "min:1", "required"],
-            "image_url" => ["nullable", "string", "url"],
+            'categories' => ['array'],
+            'categories.*' => ['exists:categories,id'],
+            "image_url" => ["nullable", "image", "extensions:jpg,png"],
             "description" => ["string", "max:1000", "required"]
         ];
     }
@@ -34,5 +36,5 @@ class CreateProductRequest extends FormRequest
         return [
             'product_name.string' => 'A product_name can\'t be unknown ',
         ];
-    }   
+    }
 }
