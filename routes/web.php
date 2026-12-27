@@ -36,6 +36,7 @@ Route::prefix("products")->controller(ProductsController::class)->group(function
   Route::get("/{product}", "show")->name("single_product");
 });
 
+
 Route::prefix("auth")->controller(AuthController::class)->group(function () {
   Route::get("login", "login_page")->name("login");
   Route::post("login", "login_action");

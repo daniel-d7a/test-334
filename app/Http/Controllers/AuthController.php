@@ -47,6 +47,7 @@ class AuthController extends Controller
             return back()->withErrors(["email" => "incorrect email or password"]);
         }
     }
+    
     public function logout(Request $request)
     {
         Auth::logout();

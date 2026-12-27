@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <pre id="data"></pre>
+
+    <script>
+      fetch("http://localhost:8000/api/v1/products", {
+        headers: {
+          Authorization:
+            "Bearer 2|bnNBlLgcemFIlkySDWmF0ebItP992H4dBOt9rYb62d7764d8",
+        },
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          document.getElementById("data").textContent = JSON.stringify(data);
+        });
+    </script>
+  </body>
+</html>

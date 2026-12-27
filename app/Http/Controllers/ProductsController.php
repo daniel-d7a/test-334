@@ -21,10 +21,10 @@ class ProductsController extends Controller
     {
         $products = Product::query()
             ->with("user", "categories")
-            ->orderByDesc("price")
-            ->get();
+            ->orderByDesc("original_price")
+            ->paginate(5);
 
-        // dd($products[0]->user);
+        // dd($products);
 
         // $products = Auth::user()->products()->orderBy("price")->get();
         // $products = Auth::user()->products;

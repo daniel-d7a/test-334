@@ -1,14 +1,13 @@
-[x] many to many relations
-[ ] pagination
-[x] file uploads
-[x] mail 
-[x] background jobs
-[x] events, observers
-[ ] laravel debugbar
-[x] telescope
+- [] APIs -> Application Programming Interface
+  - API resources and routes
+  - versinoing
+  - response formatting
+  - Auth
+  - use and test API
+  - file uploads
+  - API security
 
----
-
-relation many to many
-
-- categories table
+- [] finish course and what's next
+  - what's next ?
+  - graduation project
+  - AI

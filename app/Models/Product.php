@@ -16,7 +16,7 @@ class Product extends Model
     use HasFactory;
 
     // white list
-    protected $fillable = ["name", "price", "sale_price", "image_path", "description", "user_id"];
+    protected $fillable = ["name", "original_price", "price", "sale_price", "image_path", "description", "user_id"];
 
     // black list
     // protected $guarded = ["created_at", "updated_at"];
